@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposition éditoriale — La fonction publique en chiffres</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles/editorial.css" />
+</head>
+<body>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="wrap">
+      <span class="brand">La fonction publique <em>en chiffres</em></span>
+      <nav>
+        <a href="#effectifs">Effectifs</a>
+        <a href="#budget">Budget</a>
+        <a href="#historique">Historique</a>
+        <a href="#sources">Sources</a>
+        <a href="index.html" style="color:var(--accent)">Version vitrée →</a>
+      </nav>
+      <span class="meta">Édition 2025 · Données 2024<br />INSEE · DGAFP · Cour des comptes</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Hero asymétrique : texte 8/4 + espace photo ratio 3/4 -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">Rapport statistique — édition 2025</p>
+          <h1>L'emploi public, <em>en chiffres nets.</em></h1>
+          <p class="standfirst">
+            5,85 millions d'agents, 373 milliards d'euros de masse salariale, un déficit à -6,1 % du PIB.
+            Les effectifs, les budgets et vingt-cinq ans d'histoire de la fonction publique — sans fard.
+          </p>
+          <div class="actions">
+            <a class="btn btn-accent" href="#effectifs">Lire les effectifs</a>
+            <a class="btn" href="#historique">Voir la courbe 1999–2025</a>
+          </div>
+        </div>
+        <figure class="figure ratio-34">
+          <img src="https://picsum.photos/seed/fonction-publique-01/900/1200" alt="Photographie noir et blanc — espace réservé, ratio 3/4" loading="eager" />
+          <figcaption class="figcap"><span><b>fig. 01</b> — agents du service public</span><span>ratio 3/4</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Bandeau KPI -->
+    <section class="kpis" aria-label="Chiffres clés">
+      <div class="kpi-cell">
+        <p class="label">Effectif total · 2024</p>
+        <p class="value" id="kpi-total">—</p>
+        <p class="note">Siasp INSEE, +0,6 % vs 2023</p>
+      </div>
+      <div class="kpi-cell">
+        <p class="label">Masse salariale</p>
+        <p class="value" id="kpi-masse">—</p>
+        <p class="note">brute annuelle estimée 2024</p>
+      </div>
+      <div class="kpi-cell">
+        <p class="label">Personnel État · titre II</p>
+        <p class="value" id="kpi-budget">—</p>
+        <p class="note">exécuté 2024 — Cour des comptes</p>
+      </div>
+      <div class="kpi-cell">
+        <p class="label">Élus &amp; mandats</p>
+        <p class="value" id="kpi-elus">—</p>
+        <p class="note">répertoire national des élus</p>
+      </div>
+    </section>
+
+    <!-- 01 Effectifs -->
+    <section class="block" id="effectifs">
+      <div class="sec-head">
+        <span class="num">01</span>
+        <h2>Qui travaille dans le public&nbsp;?</h2>
+        <span class="aside-note">Huit familles de métiers, millésime 2024. Cliquez sur une courbe pour la masquer.</span>
+      </div>
+      <div class="grid-7-5">
+        <div class="panel">
+          <h3>Effectifs par catégorie <span class="tag">2024</span></h3>
+          <div class="chart-box"><canvas id="chart-categories"></canvas></div>
+        </div>
+        <div>
+          <h3 style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin-bottom:12px;">Détail — agents et budget</h3>
+          <div class="rows" id="category-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bandeau photographique 21/9 -->
+    <div class="fig-band">
+      <div class="wrap">
+        <figure class="figure">
+          <img src="https://picsum.photos/seed/fonction-publique-02/2100/900" alt="Photographie noir et blanc — espace réservé, ratio 21/9" loading="lazy" />
+          <figcaption class="figcap"><span><b>fig. 02</b> — trajectoire 1999–2025</span><span>ratio 21/9</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- 02 Budget -->
+    <section class="block" id="budget">
+      <div class="sec-head">
+        <span class="num">02</span>
+        <h2>Ce que ça coûte.</h2>
+        <span class="aside-note">Exécution 2024, en milliards d'euros courants.</span>
+      </div>
+      <div class="grid-5-7">
+        <div class="panel">
+          <h3>Coût moyen par agent <span class="tag">k€ / an</span></h3>
+          <div class="chart-box"><canvas id="chart-cout"></canvas></div>
+        </div>
+        <div class="panel">
+          <h3>Budget par versant <span class="tag">Md€ · 2024</span></h3>
+          <div class="chart-box"><canvas id="chart-budget"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Historique -->
+    <section class="block" id="historique">
+      <div class="sec-head">
+        <span class="num">03</span>
+        <h2>Vingt-cinq ans de trajectoire.</h2>
+        <span class="aside-note">Effectifs en milliers. 2025 en pointillés = prévision. Cochez pour filtrer.</span>
+      </div>
+      <div class="panel">
+        <div class="chips" id="history-toggles"></div>
+        <div class="chart-box tall"><canvas id="chart-history"></canvas></div>
+        <p class="legend-line">
+          <span><span class="dash" style="border-color:#111111"></span>Présidentielle</span>
+          <span><span class="dash" style="border-color:#E34234"></span>Covid-19 (2020)</span>
+          <span><span class="dash" style="border-color:#8A8A85"></span>2025 · prévisions PLF</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 04 Sources -->
+    <section class="block" id="sources">
+      <div class="sec-head">
+        <span class="num">04</span>
+        <h2>D'où viennent les chiffres.</h2>
+        <span class="aside-note">Jeux de données ouverts, publics et réutilisables.</span>
+      </div>
+      <div class="sources" id="sources-list"></div>
+      <p style="margin-top:20px;font-size:12px;color:var(--ink-60);max-width:70ch;">
+        Ordres de grandeur indicatifs issus du millésime Siasp 2024 (INSEE/DGAFP), des rapports de la Cour des comptes
+        et des lois de finances. Ne se substituent pas aux publications officielles.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+      <span>La fonction publique en chiffres — édition 2025</span>
+      <span><a href="index.html">← Version vitrée</a> · <a href="enseignants.html">Page enseignants →</a> · Reproduction libre, source indiquée</span>
+    </div>
+  </footer>
+
+  <script type="module" src="src/scripts/proposition.js"></script>
+</body>
+</html>
