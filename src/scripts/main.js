@@ -14,7 +14,7 @@ initChartTheme();
 
 const eur = new Intl.NumberFormat('fr-FR');
 const fmtMd = (v) => `${v.toLocaleString('fr-FR', { maximumFractionDigits: 1 })} Md€`;
-const fmtK = (v) => `${(v / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 2 })} M`;
+const fmtK = (v) => `${(v / 1_000_000).toLocaleString('fr-FR', { maximumFractionDigits: 2 })} M`;
 
 // ---------- KPI ----------
 function renderKpi() {

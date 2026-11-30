@@ -19,7 +19,7 @@ export const kpi = {
   totalEffectifs: 5_848_300,   // Siasp INSEE, 31/12/2024, +0,6 % vs 2023
   masseSalarialeMd: 373,       // Md€ brut annuel estimé 2024
   budgetEtatMd: 152.8,         // titre II exécuté 2024 (Cour des comptes / FIPECO)
-  élus: 577_000,
+  elus: 577_000,
 };
 
 export const budgetVersants = [
