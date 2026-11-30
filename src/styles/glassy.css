@@ -1,0 +1,51 @@
+/* ============================================================
+   Glassy UI — couches composants sémantiques
+   ============================================================ */
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-xl shadow-black/20;
+  }
+
+  .glass-card-interactive {
+    @apply bg-white/10 backdrop-blur-2xl border border-white/20 rounded-2xl transition duration-300 hover:bg-white/15 hover:border-white/30;
+  }
+
+  .glass-btn-primary {
+    @apply px-5 py-2.5 rounded-xl font-medium text-white bg-gradient-to-r from-indigo-500/80 to-cyan-500/80 hover:from-indigo-500 hover:to-cyan-500 backdrop-blur-md border border-white/25 shadow-lg shadow-indigo-500/20 transition;
+  }
+
+  .glass-btn-secondary {
+    @apply px-5 py-2.5 rounded-xl font-medium text-slate-100 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 transition;
+  }
+
+  .glass-input {
+    @apply w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-white placeholder-slate-400 backdrop-blur-md focus:border-cyan-400/50 focus:outline-none focus:ring-2 focus:ring-cyan-400/20;
+  }
+}
+
+/* Chart.js — thème sombre */
+.chartjs-tooltip {
+  background: rgba(15, 23, 42, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 0.75rem !important;
+  color: #e2e8f0 !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Toggles des courbes historiques — style case à cocher */
+.hist-toggle {
+  @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 bg-white/5 text-slate-300 cursor-pointer transition hover:bg-white/15 select-none;
+}
+.hist-toggle .box {
+  @apply h-3.5 w-3.5 rounded-[4px] border border-white/25 bg-white/5 flex items-center justify-center text-[9px] leading-none text-transparent transition;
+}
+.hist-toggle.active {
+  @apply bg-gradient-to-r from-indigo-500/80 to-cyan-500/80 text-white border-white/25;
+}
+.hist-toggle.active .box {
+  @apply bg-white/25 border-white/60 text-white;
+}

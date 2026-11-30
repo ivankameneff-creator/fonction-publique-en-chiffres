@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enseignants — Effectifs & salaires par catégorie</title>
+  <meta name="description" content="Effectifs d'enseignants par cycle et discipline (agrégé / détaillé), salaires indicatifs (débutant, 10 ans, 20 ans) et historique. Données DEPP / INSEE." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles/glassy.css" />
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } };
+  </script>
+</head>
+<body class="bg-slate-950 text-white font-sans antialiased min-h-screen">
+
+  <!-- Background Glow -->
+  <div class="fixed inset-0 -z-10 overflow-hidden bg-slate-950 pointer-events-none">
+    <div class="absolute -top-40 -left-40 h-[28rem] w-[28rem] rounded-full bg-indigo-500/30 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-32 h-[26rem] w-[26rem] rounded-full bg-cyan-500/20 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/4 h-[22rem] w-[22rem] rounded-full bg-fuchsia-500/15 blur-3xl"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,transparent_0%,#020617_75%)]"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="sticky top-4 z-50 mx-auto max-w-6xl bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl px-6 py-3 mx-4 lg:mx-auto">
+    <div class="flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center font-bold text-sm shadow-lg shadow-indigo-500/30">EN</div>
+        <span class="font-semibold tracking-tight">Enseignants <span class="text-cyan-300">·</span> <a href="index.html" class="hover:text-cyan-300 transition">Dashboard FP</a></span>
+      </a>
+      <div class="hidden md:flex items-center gap-1 text-sm text-slate-300">
+        <a href="#repartition" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-white transition">Répartition</a>
+        <a href="#salaires" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-white transition">Salaires</a>
+        <a href="#historique" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-white transition">Historique</a>
+        <a href="#sources" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-white transition">Sources</a>
+      </div>
+      <a href="index.html" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-100 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 transition">← Vue d'ensemble</a>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-6xl px-4 lg:px-6 pb-24">
+
+    <!-- Hero -->
+    <section class="pt-16 pb-12 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-cyan-300 mb-6">
+        <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+        Données publiques — DEPP · RERS · Siasp/INSEE (millésime 2024)
+      </div>
+      <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-5">
+        Les enseignants<br class="hidden md:block" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-fuchsia-400">par catégorie</span>
+      </h1>
+      <p class="text-slate-300 max-w-2xl mx-auto text-lg">
+        Effectifs par cycle et par discipline (vue agrégée ou détaillée), salaires indicatifs
+        en début de carrière, à 10 ans et 20 ans d'ancienneté, et évolution historique.
+      </p>
+    </section>
+
+    <!-- KPI -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+      <div class="glass-card p-6">
+        <p class="text-slate-400 text-sm mb-1">Enseignants (2024)</p>
+        <p class="text-3xl font-bold text-white" id="kpi-total">—</p>
+        <p class="text-xs text-emerald-400 mt-1">enseignement public</p>
+      </div>
+      <div class="glass-card p-6">
+        <p class="text-slate-400 text-sm mb-1">Titulaires</p>
+        <p class="text-3xl font-bold text-white" id="kpi-titulaires">—</p>
+        <p class="text-xs text-slate-400 mt-1">fonctionnaires d'État</p>
+      </div>
+      <div class="glass-card p-6">
+        <p class="text-slate-400 text-sm mb-1">Salaire débutant (net)</p>
+        <p class="text-3xl font-bold text-white" id="kpi-debutant">—</p>
+        <p class="text-xs text-slate-400 mt-1">mensuel indicatif 2024</p>
+      </div>
+      <div class="glass-card p-6">
+        <p class="text-slate-400 text-sm mb-1">Coût moyen par enseignant</p>
+        <p class="text-3xl font-bold text-white" id="kpi-cout">—</p>
+        <p class="text-xs text-slate-400 mt-1">brut annuel estimé</p>
+      </div>
+    </section>
+
+    <!-- Répartition agrégée / détaillée -->
+    <section id="repartition" class="mb-20 scroll-mt-24">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-bold mb-2">Répartition des enseignants</h2>
+          <p class="text-slate-400">Vue agrégée par cycle, ou détaillée par discipline du 2nd degré (2024).</p>
+        </div>
+        <div class="flex gap-2" id="view-toggle">
+          <button class="hist-toggle active" data-view="aggrege"><span class="box">✓</span>Agrégé (cycles)</button>
+          <button class="hist-toggle" data-view="detaille"><span class="box">✓</span>Détaillé (disciplines)</button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-6">
+        <div class="glass-card p-6 lg:col-span-3">
+          <h3 class="font-semibold mb-4 text-slate-200" id="chart-title">Par cycle (2024)</h3>
+          <div class="relative h-80"><canvas id="chart-repartition"></canvas></div>
+        </div>
+        <div class="glass-card p-6 lg:col-span-2">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-slate-200" id="list-title">Cycles</h3>
+            <input type="text" id="filter-disciplines" class="glass-input !w-40 !py-1.5 text-xs hidden" placeholder="Filtrer…" />
+          </div>
+          <div id="repartition-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Salaires -->
+    <section id="salaires" class="mb-20 scroll-mt-24">
+      <div class="mb-8">
+        <h2 class="text-3xl font-bold mb-2">Salaires indicatifs par corps</h2>
+        <p class="text-slate-400">Rémunération nette mensuelle indicative 2024 : début de carrière (échelon 1), 10 ans et 20 ans d'ancienneté. Sources : grilles indiciaires.</p>
+      </div>
+      <div class="grid lg:grid-cols-5 gap-6">
+        <div class="glass-card p-6 lg:col-span-3">
+          <h3 class="font-semibold mb-4 text-slate-200">€ net / mois</h3>
+          <div class="relative h-80"><canvas id="chart-salaires"></canvas></div>
+        </div>
+        <div class="glass-card p-6 lg:col-span-2">
+          <h3 class="font-semibold mb-4 text-slate-200">Détail par corps</h3>
+          <div id="salaires-table" class="space-y-3 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historique -->
+    <section id="historique" class="mb-20 scroll-mt-24">
+      <div class="mb-8">
+        <h2 class="text-3xl font-bold mb-2">Évolution historique</h2>
+        <p class="text-slate-400">Effectifs enseignants par cycle (1999–2025), en milliers. 2024 = réel ; 2025 = prévision (pointillés). Cochez/décochez les courbes.</p>
+      </div>
+      <div class="glass-card p-6">
+        <div class="flex flex-wrap gap-2 mb-4" id="history-toggles"></div>
+        <div class="relative h-96"><canvas id="chart-history"></canvas></div>
+        <p class="text-xs text-slate-500 mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span><span class="inline-block w-6 border-t-2 border-dashed border-indigo-300 align-middle mr-1.5"></span>Présidentielle (nom du président)</span>
+          <span><span class="inline-block w-6 border-t-2 border-dashed border-red-400 align-middle mr-1.5"></span>Covid-19 (2020)</span>
+          <span><span class="inline-block w-6 border-t-2 border-dashed border-amber-400 align-middle mr-1.5"></span>2025 · prévisions PLF</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section id="sources" class="scroll-mt-24">
+      <div class="mb-8">
+        <h2 class="text-3xl font-bold mb-2">Sources & méthodologie</h2>
+        <p class="text-slate-400">Données ouvertes : effectifs DEPP/Siasp, salaires issus des grilles indiciaires publiques.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-4" id="sources-list"></div>
+      <p class="text-xs text-slate-500 mt-6">
+        Ordres de grandeur indicatifs (millésime 2024) : effectifs par discipline issus des publications DEPP/RERS ;
+        salaires nets mensuels indicatifs calculés à partir des grilles indiciaires 2024, hors primes. Ne se substituent pas aux documents officiels.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-white/5 py-8 text-center text-sm text-slate-500">
+    Enseignants · Open Data — DEPP, RERS, Siasp/INSEE, grilles indiciaires · <a href="index.html" class="hover:text-cyan-300">← Dashboard fonction publique</a>
+  </footer>
+
+  <script type="module" src="src/scripts/enseignants.js"></script>
+</body>
+</html>
